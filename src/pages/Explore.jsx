@@ -11,6 +11,7 @@ const Explore = ({ favorites, toggleFavorite }) => {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [category, setCategory] = useState('All');
+  const [selectedStartup, setSelectedStartup] = useState(null);
 
   const categories = ['All', 'AI', 'Agriculture', 'Health', 'Education', 'Finance', 'E-Commerce'];
 
@@ -39,6 +40,8 @@ const Explore = ({ favorites, toggleFavorite }) => {
 
     setFilteredStartups(results);
   }, [searchTerm, category, startups, showFavoritesOnly, favorites]);
+
+  const closeDetails = () => setSelectedStartup(null);
 
   return (
     <div className="container py-5 mt-3">
@@ -115,6 +118,7 @@ const Explore = ({ favorites, toggleFavorite }) => {
                     startup={startup}
                     isFavorite={favorites.includes(startup.id)}
                     onToggleFavorite={toggleFavorite}
+                    onViewDetails={setSelectedStartup}
                   />
                 </div>
               ))
@@ -140,6 +144,66 @@ const Explore = ({ favorites, toggleFavorite }) => {
             )}
           </div>
         </>
+      )}
+
+      {selectedStartup && (
+        <div className="modal fade show d-block" tabIndex="-1" role="dialog" aria-modal="true" onClick={closeDetails}>
+          <div className="modal-dialog modal-dialog-centered modal-lg" role="document" onClick={(event) => event.stopPropagation()}>
+            <div className="modal-content glass-card border-0">
+              <div className="modal-header border-0 pb-0">
+                <div>
+                  <span className="badge-custom mb-2 d-inline-block">{selectedStartup.category}</span>
+                  <h2 className="h3 fw-bold mb-0">{selectedStartup.name}</h2>
+                </div>
+                <button type="button" className="btn-close" aria-label="Close" onClick={closeDetails}></button>
+              </div>
+              <div className="modal-body pt-3">
+                <p className="text-muted mb-4">{selectedStartup.description}</p>
+
+                <div className="row g-4 mb-4">
+                  <div className="col-md-4">
+                    <div className="small text-muted">Founder</div>
+                    <div className="fw-semibold">{selectedStartup.founder}</div>
+                  </div>
+                  <div className="col-md-4">
+                    <div className="small text-muted">Funding</div>
+                    <div className="fw-semibold">{selectedStartup.funding}</div>
+                  </div>
+                  <div className="col-md-4">
+                    <div className="small text-muted">Success Score</div>
+                    <div className="fw-semibold">{selectedStartup.successScore}%</div>
+                  </div>
+                </div>
+
+                <div className="glass-card p-4 mb-3">
+                  <h3 className="h5 fw-bold mb-3">Uploaded By</h3>
+                  {selectedStartup.uploadedBy ? (
+                    <div className="row g-3">
+                      <div className="col-md-6">
+                        <div className="small text-muted">Name</div>
+                        <div className="fw-semibold">{selectedStartup.uploadedBy.name}</div>
+                      </div>
+                      <div className="col-md-6">
+                        <div className="small text-muted">Email</div>
+                        <div className="fw-semibold">{selectedStartup.uploadedBy.email}</div>
+                      </div>
+                      <div className="col-12">
+                        <div className="small text-muted">Target Audience</div>
+                        <div className="fw-semibold">{selectedStartup.uploadedBy.targetAudience}</div>
+                      </div>
+                      <div className="col-12">
+                        <div className="small text-muted">Submitted On</div>
+                        <div className="fw-semibold">{new Date(selectedStartup.uploadedBy.createdAt).toLocaleString()}</div>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-muted mb-0">This startup was seeded in the app, so uploader details are not available.</p>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

@@ -1,6 +1,6 @@
 import React from 'react';
 
-const StartupCard = ({ startup, isFavorite, onToggleFavorite }) => {
+const StartupCard = ({ startup, isFavorite, onToggleFavorite, onViewDetails }) => {
   return (
     <div className="glass-card h-100 card-hover">
       <div className="d-flex flex-column h-100 p-4">
@@ -34,7 +34,7 @@ const StartupCard = ({ startup, isFavorite, onToggleFavorite }) => {
             <div className="small text-muted">Success Score</div>
             <div className="fw-bold fs-5">{startup.successScore}%</div>
           </div>
-          <button className="btn btn-outline-custom btn-sm" type="button">
+          <button className="btn btn-outline-custom btn-sm" onClick={() => onViewDetails(startup)} type="button">
             Details
           </button>
         </div>

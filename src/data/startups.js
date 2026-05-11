@@ -108,7 +108,13 @@ export const addStartup = (payload) => {
     likes: 0,
     trending: false,
     targetAudience: payload.targetAudience,
-    email: payload.email
+    email: payload.email,
+    uploadedBy: {
+      name: payload.founder,
+      email: payload.email,
+      targetAudience: payload.targetAudience,
+      createdAt: new Date().toISOString()
+    }
   };
   const updated = [newStartup, ...startups];
   saveStartups(updated);
